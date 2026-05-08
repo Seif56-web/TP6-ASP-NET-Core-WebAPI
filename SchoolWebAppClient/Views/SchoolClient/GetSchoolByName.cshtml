@@ -1,0 +1,43 @@
+﻿@model IEnumerable<SchoolWebAppClient.Models.SchoolClient>
+
+@{
+    ViewData["Title"] = "Search Results";
+}
+
+<h2>Search Results</h2>
+
+<form asp-action="GetSchoolByName" method="get" class="mb-3 d-flex gap-2">
+    <input type="text" name="name" class="form-control" placeholder="Search by name..." />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">No schools found matching your search.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Sections</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var school in Model)
+            {
+                <tr>
+                    <td>@school.Id</td>
+                    <td>@school.Name</td>
+                    <td>@school.Sections</td>
+                    <td>@school.Rating</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="GetAllSchools" class="btn btn-secondary">← Back to List</a>

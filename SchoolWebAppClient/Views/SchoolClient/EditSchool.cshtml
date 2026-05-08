@@ -1,0 +1,49 @@
+﻿@model SchoolWebAppClient.Models.SchoolClient
+
+@{
+    ViewData["Title"] = "Edit School";
+}
+
+<h2>Edit School</h2>
+
+<div style="max-width: 600px;">
+    <form asp-action="EditSchool" method="post">
+        @* Hidden Id is needed so the POST action knows which school to update *@
+        @* But we don't show it to the user as an editable field *@
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Sections" class="form-label"></label>
+            <input asp-for="Sections" class="form-control" />
+            <span asp-validation-for="Sections" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Director" class="form-label"></label>
+            <input asp-for="Director" class="form-control" />
+            <span asp-validation-for="Director" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Rating" class="form-label"></label>
+            <input asp-for="Rating" class="form-control" type="number" step="0.1" min="0" max="5" />
+            <span asp-validation-for="Rating" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="WebSite" class="form-label"></label>
+            <input asp-for="WebSite" class="form-control" placeholder="https://..." />
+            <span asp-validation-for="WebSite" class="text-danger"></span>
+            <small class="text-muted">Optional</small>
+        </div>
+
+        <button type="submit" class="btn btn-warning">Save Changes</button>
+        <a asp-action="GetAllSchools" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

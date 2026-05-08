@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SchoolAPI/SchoolAPI.csproj" />
+  <Project Path="SchoolWebAppClient/SchoolWebAppClient.csproj" Id="9b899f41-a190-4106-89df-e95ef1c009a6" />
+</Solution>
